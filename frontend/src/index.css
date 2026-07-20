@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Navy Blue + White + Light Grey */
+    --background: 0 0% 100%;
+    --foreground: 218 60% 12%;   /* navy-900 */
+    --card: 0 0% 100%;
+    --card-foreground: 218 60% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 60% 12%;
+    --primary: 218 58% 20%;      /* navy-800 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 216 20% 96%;    /* ash-50 */
+    --secondary-foreground: 218 60% 12%;
+    --muted: 216 20% 96%;
+    --muted-foreground: 216 12% 38%;
+    --accent: 218 65% 40%;       /* navy-500 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 18% 90%;
+    --input: 216 18% 90%;
+    --ring: 218 65% 40%;
+    --radius: 0.5rem;
+    --chart-1: 218 58% 20%;
+    --chart-2: 218 65% 40%;
+    --chart-3: 216 12% 55%;
+    --chart-4: 12 70% 55%;
+    --chart-5: 150 40% 40%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .overline {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: hsl(218 65% 40%);
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  ::selection { background: hsl(218 65% 40% / 0.18); color: hsl(218 60% 12%); }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .container-tight { @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-14 sm:py-20 lg:py-24; }
+  .card-clean { @apply bg-card border border-border rounded-lg; }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-[11px] font-medium text-navy-700;
+  }
+  .badge-navy {
+    @apply inline-flex items-center gap-1 rounded-full bg-navy-50 text-navy-800 px-2.5 py-0.5 text-[11px] font-medium;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy-800 px-5 py-2.5 text-white text-sm font-semibold
+           hover:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-500 focus:ring-offset-2 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-white border border-border px-5 py-2.5 text-sm font-semibold text-navy-800
+           hover:bg-ash-50 focus:outline-none focus:ring-2 focus:ring-navy-500;
+  }
+  .btn-outline-white {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-5 py-2.5 text-sm font-semibold text-white
+           hover:bg-white/10;
+  }
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 py-2.5 text-white text-sm font-semibold hover:brightness-95;
+  }
+  .link-nav {
+    @apply text-sm font-medium text-ash-700 hover:text-navy-800 transition-colors;
+  }
+  .card-hover {
+    @apply transition-shadow hover:shadow-[0_1px_2px_rgba(15,23,42,0.06),0_8px_24px_rgba(15,23,42,0.06)];
+  }
+  .divider { @apply border-t border-border; }
+}
+
+@layer base {
+  [data-debug-wrapper="true"] { display: contents !important; }
+  [data-debug-wrapper="true"] > * {
+    margin-left: inherit; margin-right: inherit; margin-top: inherit; margin-bottom: inherit;
+    padding-left: inherit; padding-right: inherit; padding-top: inherit; padding-bottom: inherit;
+    column-gap: inherit; row-gap: inherit; gap: inherit;
+    border-left-width: inherit; border-right-width: inherit; border-top-width: inherit; border-bottom-width: inherit;
+    border-left-style: inherit; border-right-style: inherit; border-top-style: inherit; border-bottom-style: inherit;
+    border-left-color: inherit; border-right-color: inherit; border-top-color: inherit; border-bottom-color: inherit;
+  }
+}
