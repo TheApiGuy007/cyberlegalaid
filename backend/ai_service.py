@@ -1,11 +1,14 @@
-"""AI complaint drafting service using Emergent LLM Key."""
+"""AI complaint drafting service using Anthropic Claude directly."""
 import os
 import logging
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+from anthropic import AsyncAnthropic
 
 logger = logging.getLogger(__name__)
 
-EMERGENT_LLM_KEY = os.environ.get("EMERGENT_LLM_KEY")
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY")
+CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-4-5-20250929")
+
+_client = AsyncAnthropic(api_key=ANTHROPIC_API_KEY) if ANTHROPIC_API_KEY else None
 
 
 FRAUD_TYPE_LABELS = {
@@ -102,18 +105,16 @@ def _build_prompt(complaint: dict) -> str:
 
 async def generate_complaint_draft(complaint: dict, language: str = "en") -> str:
     """Generate an AI-drafted formal complaint. Returns the letter text."""
-    if not EMERGENT_LLM_KEY:
-        raise RuntimeError("EMERGENT_LLM_KEY not configured")
+    if not ANTHROPIC_API_KEY or _client is None:
+        raise RuntimeError("ANTHROPIC_API_KEY not configured")
 
     system_message = SYSTEM_MESSAGE_HI if language == "hi" else SYSTEM_MESSAGE_EN
-    session_id = f"complaint-{complaint.get('id', 'x')}-{language}"
+    prompt = _build_prompt(complaint)
 
-    chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
-        session_id=session_id,
-        system_message=system_message,
-    ).with_model("anthropic", "claude-sonnet-4-6")
-
-    user_msg = UserMessage(text=_build_prompt(complaint))
-    response = await chat.send_message(user_msg)
-    return response if isinstance(response, str) else str(response)
+    response = await _client.messages.create(
+        model=CLAUDE_MODEL,
+        max_tokens=4096,
+        system=system_message,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return "".join(block.text for block in response.content if block.type == "text")
